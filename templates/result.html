@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Encryption Result</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  body{ font-family: Arial, sans-serif; background: linear-gradient(135deg,#50e3c2,#4a90e2); display:flex; align-items:center; justify-content:center; height:100vh; margin:0; }
+  .card{ background:white; padding:26px; border-radius:12px; width:460px; box-shadow:0 12px 30px rgba(0,0,0,0.12); text-align:center; }
+  .token { background:#f8f8f8; padding:10px; border-radius:8px; margin:10px 0; font-weight:700; word-break:break-all; }
+  .link { display:inline-block; padding:10px 14px; background:#2b8cff; color:white; text-decoration:none; border-radius:8px; margin-top:8px; }
+  small{ color:#666; display:block; margin-top:10px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>✅ Encrypted & Uploaded</h2>
+    <p>Share the link and the one-time token to the receiver (use different channels for extra security).</p>
+
+    <p><strong>One-time token</strong></p>
+    <div class="token">{{ token }}</div>
+
+    <a class="link" href="{{ link }}" target="_blank">Open decrypt page (share this link)</a>
+
+    <p style="margin-top:12px;"><small>Note: Token expires in 1 hour and can be used only once.</small></p>
+  </div>
+</body>
+</html>

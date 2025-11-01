@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Decrypt — Receiver</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  body { font-family: Arial, sans-serif; background:#f5f8fb; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; }
+  .card { background:white; padding:28px; border-radius:12px; width:480px; box-shadow:0 12px 30px rgba(0,0,0,0.08); }
+  h2 { margin-top:0; }
+  input[type=text], input[type=file], button { width:100%; padding:10px; margin-top:8px; border-radius:8px; border:1px solid #ddd; }
+  button { background:#28a745; color:white; border:none; cursor:pointer; font-weight:700; margin-top:12px; }
+  .hint { color:#666; margin-top:10px; font-size:13px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>🔓 Decrypt File</h2>
+    <p>Enter the one-time token and either upload the encrypted file or use the provided link.</p>
+
+    <form action="/decrypt" method="post" enctype="multipart/form-data">
+      <label>One-time token</label>
+      <input type="text" name="token" required placeholder="Paste token here">
+
+      <label>Encrypted file (upload) — optional</label>
+      <input type="file" name="enc_file" accept=".bin,.dat">
+
+      <label>Or encrypted file link (http(s)) — optional</label>
+      <input type="text" name="enc_link" placeholder="https://...">
+
+      <input type="hidden" name="enc_file_param" value="{{ enc_file_param }}">
+
+      <button type="submit">Decrypt & Download</button>
+    </form>
+
+    <p class="hint">If you opened this page from the shared link, the server file will be used automatically. After successful decryption the token becomes invalid.</p>
+  </div>
+</body>
+</html>

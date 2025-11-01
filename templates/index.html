@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Secure Encrypt — Sender</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  body { font-family: Arial, sans-serif; background: linear-gradient(135deg,#4facfe,#00f2fe); display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+  .card { background:white; padding:28px; border-radius:12px; width:420px; box-shadow:0 12px 30px rgba(0,0,0,0.12); }
+  h2{ margin:0 0 10px; }
+  p.desc{ color:#555; font-size:14px; margin-bottom:18px; }
+  label{ font-weight:600; display:block; margin-top:8px; }
+  input[type=file], button { width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; margin-top:8px; }
+  button { background:#2b8cff; color:white; border:none; cursor:pointer; font-weight:600; margin-top:16px; }
+  small{ color:#666; display:block; margin-top:8px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>🔐 Encrypt & Generate Link</h2>
+    <p class="desc">Upload the secret file and optionally a PNG cover image (cover is UI-only). You will get a one-time token and a sharable link for the receiver.</p>
+
+    <form action="/encrypt" method="post" enctype="multipart/form-data">
+      <label>Secret file (any type):</label>
+      <input type="file" name="secret_file" required>
+
+      <label>Cover image (PNG) — optional:</label>
+      <input type="file" name="cover_image" accept=".png">
+
+      <button type="submit">Encrypt & Generate Link</button>
+      <small>Token validity: 1 hour. Token is one-time — it becomes invalid after successful decrypt.</small>
+    </form>
+  </div>
+</body>
+</html>
